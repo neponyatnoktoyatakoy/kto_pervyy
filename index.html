@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Кто первый?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⚡</span><span>Кто первый?</span></div>
+      <span class="live"><i></i> Онлайн-игра</span>
+    </header>
+
+    <section id="entry" class="entry card">
+      <div class="intro">
+        <div class="eyebrow">ИГРА НА РЕАКЦИЮ</div>
+        <h1>Кто нажмёт<br><span>первым?</span></h1>
+        <p>Пять человек. Одна кнопка. Один победитель в каждом раунде.</p>
+      </div>
+      <div class="entry-form">
+        <label for="name">Твоё имя</label>
+        <input id="name" maxlength="20" placeholder="Например, Алекс" autocomplete="nickname">
+        <button id="create" class="button primary">Создать комнату <span>→</span></button>
+        <div class="or"><span></span> ИЛИ ПРИСОЕДИНИТЬСЯ <span></span></div>
+        <label for="code">Код комнаты</label>
+        <input id="code" maxlength="6" placeholder="Например, A1B2C3" class="code-input">
+        <button id="join" class="button secondary">Войти в комнату</button>
+        <p id="entryError" class="error" role="alert"></p>
+      </div>
+    </section>
+
+    <section id="game" class="game hidden">
+      <div class="roombar card">
+        <div><span class="muted small">КОМНАТА</span><strong id="roomCode">------</strong></div>
+        <button id="copyCode" class="copy">Скопировать код</button>
+        <div class="round-label"><span class="muted small">РАУНД</span><strong id="round">1</strong></div>
+      </div>
+
+      <div class="arena card">
+        <div class="arena-heading">
+          <div><div class="eyebrow">ГЛАВНОЕ СОБЫТИЕ</div><h2 id="statusTitle">Все готовы?</h2></div>
+          <span id="statusPill" class="pill waiting">ОЖИДАНИЕ</span>
+        </div>
+        <p id="statusText" class="status-text">Как только начнётся раунд, нажимай как можно быстрее.</p>
+        <button id="press" class="press-button" disabled>
+          <span class="press-icon">⚡</span>
+          <span>ЖМИ!</span>
+          <small>Нажми первым</small>
+        </button>
+        <div id="winnerBanner" class="winner hidden"></div>
+        <p class="hint" id="hint">Кнопка станет доступна, когда администратор откроет раунд.</p>
+      </div>
+
+      <div class="lower">
+        <section class="players card">
+          <div class="section-head"><h3>Игроки</h3><span id="playerCount" class="count">0 / 5</span></div>
+          <div id="playerList" class="player-list"></div>
+        </section>
+        <section id="adminPanel" class="admin card hidden">
+          <div class="admin-icon">✦</div>
+          <div><div class="eyebrow">ПАНЕЛЬ АДМИНИСТРАТОРА</div><h3>Управление игрой</h3><p>Открой следующий раунд для всех игроков.</p></div>
+          <button id="newRound" class="button primary">Новый раунд <span>↻</span></button>
+        </section>
+      </div>
+      <p class="footnote">Все участники должны быть подключены к одной Wi-Fi сети.</p>
+      <p id="gameError" class="error" role="alert"></p>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
